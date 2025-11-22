@@ -1,0 +1,18 @@
+{
+  "name": "pong",
+  "version": "1.0.0",
+  "description": "Classic pong game",
+  "main": "index.js",
+  "scripts": {
+    "start": "live-server ./ --port=8080",
+    "build": "esbuild js/*.js --bundle --outdir=dist --minify --watch",
+    "test": "test"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #000;
+}
+
+.game-area {
+  width: 800px;
+  height: 600px;
+  border: 2px solid #fff;
+  position: relative;
+}
+
+#debug {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #afafaf;
+  font-family: monospace;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 5px;
+  border-radius: 5px;
+  font-size: .8rem;
+}
