@@ -1,43 +1,58 @@
-let position = { x: 0, y: 0 };
-const paddleWidth = 8;
 const paddleHeight = 30;
-const velocity = 3;
-let score = 0;
-
+const velocity = 5;
 const top = 0;
 const bottom = 150 - paddleHeight;
 
-function moveUp() {
-    position.y -= velocity; // move up
-    if (position.y < top) position.y = top;
-}
+class Paddle {
+    constructor(x, y, width, height, color, moveUpKey, moveDownKey) {
+        this.initialPosition = { x: x, y: y };
+        this.position = { x: x, y: y };
+        this.width = width;
+        this.height = height;
+        this.color = color;
+        this.score = 0;
+        this.moveUpKey = moveUpKey;
+        this.moveDownKey = moveDownKey;
+    }
 
-function moveDown() {
-    position.y += velocity; // move down
-    if (position.y > bottom) position.y = bottom;
-}
+    resetPosition() {
+        this.position.x = this.initialPosition.x;
+        this.position.y = this.initialPosition.y;
+    }
 
-const paddle = {
-    score: () => score,
-    width: () => paddleWidth,
-    height: () => paddleHeight,
-    position: () => position,
-    incrementScore: (amount) => score += amount,
-    decrementScore: (amount) => score - amount < 0 ? 0 : score -= amount,
-    updatePaddle: function (keys) {
-        if (keys['w']) moveUp();
-        if (keys['s']) moveDown();
-    },
+    position() { return this.position; }
 
-    render: function (ctx) {
-        ctx.fillStyle = 'white';
+    incrementScore(amount) {
+        this.score += amount;
+    }
+
+    decrementScore(amount) {
+        this.score = this.score - amount < 0 ? 0 : this.score - amount;
+        this.resetPosition();
+    }
+
+    moveUp() {
+        this.position.y -= velocity; // move up
+        if (this.position.y < top) this.position.y = top;
+    }
+
+    moveDown() {
+        this.position.y += velocity; // move down
+        if (this.position.y > bottom) this.position.y = bottom;
+    }
+
+    updatePaddle(keys) {
+        if (keys[this.moveUpKey]) this.moveUp();
+        if (keys[this.moveDownKey]) this.moveDown();
+    }
+
+    render(ctx) {
+        ctx.fillStyle = this.color;
 
         // draw the paddle
-        ctx.fillRect(position.x, position.y, paddleWidth, paddleHeight);
+        ctx.fillRect(this.position.x, this.position.y, this.width, this.height);
     }
 }
 
-// if(e.key === upKey || e.key === upKey.toUpperCase()) movePaddleUp();
-// if(e.key === downKey || e.key === downKey.toUpperCase()) movePaddleDown();
+export default Paddle;
 
-export { paddle };

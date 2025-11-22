@@ -1,13 +1,8 @@
 
 const position = { x: 10, y: 0 };
-const velocity = { x: 1, y: 1.1 };
+const velocity = { x: 2.2, y: 2.3 };
 const size = 10;
 const scoreIncrementer = 10;
-
-const resetPaddle = () => {
-    position.x = 10;
-    position.y = 0;
-}
 
 const handleCollisionWithTopAndBottom = () => {
     if (position.y <= 0 || (position.y + size) >= 150) {
@@ -16,23 +11,25 @@ const handleCollisionWithTopAndBottom = () => {
 }
 
 const handleCollisionWithPaddles = (paddle1, paddle2) => {
-    // TODO: Implement paddle collision logic
-
-    if (position.x <= (paddle1.position().x + paddle1.width()) &&
-        position.y + size >= paddle1.position().y &&
-        position.y <= (paddle1.position().y + paddle1.height())) {
+    if (position.x < (paddle1.position.x) &&
+        position.y + size > paddle1.position.y &&
+        position.y < (paddle1.position.y + paddle1.height)) {
         console.log('Collision with left paddle');
-        velocity.x = -velocity.x;
         paddle1.incrementScore(scoreIncrementer);
+        position.x = paddle1.position.x; // Adjust position to avoid sticking
+        velocity.x = -velocity.x;
+        
     }
 
-    // if(position.x + size >= paddle2.position().x &&
-    //    position.y + size >= paddle2.position().y &&
-    //    position.y <= (paddle2.position().y + paddle2.height())) {
-    //     console.log('Collision with right paddle');
-    //     velocity.x = -velocity.x;
-    //     rightSideScore += scoreIncrementer;
-    // }
+    if (position.x > paddle2.position.x &&
+        position.y + size > paddle2.position.y &&
+        position.y < (paddle2.position.y + paddle2.height)) {
+        console.log('Collision with right paddle');
+        paddle2.incrementScore(scoreIncrementer);
+        position.x = paddle2.position.x; // Adjust position to avoid sticking
+        velocity.x = -velocity.x;
+        
+    }
 }
 
 const updateDebugInfo = () => {
@@ -40,15 +37,23 @@ const updateDebugInfo = () => {
     debugElement.innerText = `Ball Position: (${position.x}, ${position.y})`;
 }
 
-decrementScoreForMissedPaddle = (paddle) => {
+decrementScoreForMissedPaddle = (paddle1, paddle2) => {
     if (position.x < 0) {
         // Ball missed the left paddle
-        paddle.decrementScore(scoreIncrementer);
-        // Reset ball position
-        position.x = 10;
-        position.y = 0;
+        paddle1.decrementScore(scoreIncrementer);
+        paddle1.resetPosition();
 
-        resetPaddle();
+        position.x = 150; // reset ball position to center
+        position.y = 75;  // reset ball position to center
+    }
+
+    if (position.x >= 300) {
+        // Ball missed the right paddle
+        paddle2.decrementScore(scoreIncrementer);
+        paddle2.resetPosition();
+
+        position.x = 150; // reset ball position to center
+        position.y = 75;  // reset ball position to center
     }
 }
 
@@ -57,13 +62,13 @@ const ball = {
     position,
     velocity,
     size,
-    updateBall: function (leftPaddle) {
+    updateBall: function (leftPaddle, rightPaddle) {
         position.x += velocity.x;
         position.y += velocity.y;
 
         handleCollisionWithTopAndBottom();
-        handleCollisionWithPaddles(leftPaddle);
-        decrementScoreForMissedPaddle(leftPaddle);
+        handleCollisionWithPaddles(leftPaddle, rightPaddle);
+        decrementScoreForMissedPaddle(leftPaddle, rightPaddle);
 
         updateDebugInfo();
     },
