@@ -1,11 +1,6 @@
 import Ball from './ball.js';
 import Paddle from './paddle.js';
 
-const fps = 60;
-const interval = 1000 / fps;
-let lastTime = (new Date()).getTime();
-let currentTime = 0;
-let delta = 0;
 const player1 = new Paddle(1, 50, 10, 30, 'white', 'w', 's');
 const player2 = new Paddle(289, 50, 10, 30, 'white', 'arrowup', 'arrowdown');
 const ball = new Ball({ x: 150, y: 0 }, { x: 2.2, y: 2.3 }, 10);
